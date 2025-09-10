@@ -1,0 +1,40 @@
+.git
+.idea
+
+# Python specific
+__pycache__/
+*.pyc
+*.pyo
+.venv/
+venv/
+env/
+
+# IDE and Editor files
+.idea/
+.vscode/
+*.swp
+*.bak
+*~
+
+# Version Control
+.git/
+.gitignore
+
+# Build artifacts
+dist/
+build/
+
+# Logs
+*.log
+logs/
+
+# Test related files (if not needed for deployment)
+tests/
+test_*.py
+
+# Other potentially large or sensitive files
+.env
+.flaskenv
+
+README.md
+saved_users/*

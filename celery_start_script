@@ -1,0 +1,2 @@
+#!/bin/sh -ex
+celery -A src.celery_worker worker -l info

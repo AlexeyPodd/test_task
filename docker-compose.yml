@@ -1,0 +1,28 @@
+version: "3"
+
+services:
+  redis:
+    container_name: keylabs_redis
+    image: "redis:alpine"
+  app:
+    image: alexey1111/keylabs_test_task
+    container_name: keylabs_app
+    ports:
+      - "8000:8000"
+    depends_on:
+      - redis
+      - celery
+    environment:
+      - CELERY_BROKER=redis://redis:6379/0
+      - CELERY_BACKEND=redis://redis:6379/0
+  celery:
+    image: alexey1111/keylabs_test_task
+    container_name: keylabs_celery
+    command: sh ./celery_start_script
+    depends_on:
+      - redis
+    volumes:
+      - ./saved_users:/usr/src/keylabs_test_task/saved_users
+    environment:
+      - CELERY_BROKER=redis://redis:6379/0
+      - CELERY_BACKEND=redis://redis:6379/0
